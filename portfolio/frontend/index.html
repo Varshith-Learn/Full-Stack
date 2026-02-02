@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Varshith — Full-Stack Developer Portfolio showcasing web apps, APIs, and systems projects." />
+  <title>Varshith | Full-Stack Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">Varshith<span class="brand-accent">.dev</span></a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-Stack Web Developer</p>
+          <h1>Building clean, reliable web applications end to end.</h1>
+          <p class="lead">
+            I design responsive user interfaces, build structured REST APIs, and ship practical
+            software backed by clean data models.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Developer summary">
+          <dl class="stats-list">
+            <div class="stat-item">
+              <dt>Focus</dt>
+              <dd>Full-Stack Web &amp; APIs</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Core Stack</dt>
+              <dd>HTML, CSS, JS, Python, SQL</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Availability</dt>
+              <dd>Open to collaborations</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <h2>About Me</h2>
+        <p class="section-intro">
+          I enjoy turning ideas into maintainable full-stack products—combining accessible
+          frontend design with predictable backend APIs and relational storage.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Technical Skills</h2>
+        <p class="section-intro">Core technologies used across frontend, backend, and tooling.</p>
+        <div id="skills-container" class="skills-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Featured Projects</h2>
+            <p class="section-intro">Filter by area to explore recent builds.</p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-category="all">All</button>
+            <button type="button" class="filter-btn" data-category="full-stack">Full-Stack</button>
+            <button type="button" class="filter-btn" data-category="frontend">Frontend</button>
+            <button type="button" class="filter-btn" data-category="backend">Backend</button>
+          </div>
+        </div>
+        <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-layout">
+        <div>
+          <h2>Contact</h2>
+          <p class="section-intro">
+            Have a project idea or want to collaborate? Send a message and it will be stored
+            directly via the portfolio API.
+          </p>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Your name"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              maxlength="120"
+              autocomplete="email"
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="contact-subject">Subject</label>
+            <input
+              id="contact-subject"
+              name="subject"
+              type="text"
+              required
+              minlength="3"
+              maxlength="120"
+              placeholder="Project inquiry"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="5"
+              required
+              minlength="10"
+              maxlength="2000"
+              placeholder="Tell me about what you're building..."
+            ></textarea>
+          </div>
+
+          <button type="submit" id="contact-submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Varshith-Learn. Built with semantic HTML, CSS, JS, and Python.</p>
+      <a href="#hero">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
