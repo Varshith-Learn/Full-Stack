@@ -195,9 +195,73 @@ async function loadPortfolioData() {
   renderProjects(allProjects);
 }
 
+function setFormStatus(message, type) {
+  const status = document.getElementById("form-status");
+  if (!status) return;
+  status.textContent = message;
+  status.classList.remove("is-success", "is-error");
+  if (type === "success") status.classList.add("is-success");
+  if (type === "error") status.classList.add("is-error");
+}
+
+function validateContactFields({ name, email, subject, message }) {
+  if (name.length < 2) return "Please enter your name (at least 2 characters).";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Please enter a valid email address.";
+  if (subject.length < 3) return "Please enter a subject (at least 3 characters).";
+  if (message.length < 10) return "Please enter a message (at least 10 characters).";
+  return null;
+}
+
+function setupContactForm() {
+  const form = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("contact-submit");
+  if (!form || !submitBtn) return;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const payload = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      subject: String(formData.get("subject") || "").trim(),
+      message: String(formData.get("message") || "").trim(),
+    };
+
+    const validationError = validateContactFields(payload);
+    if (validationError) {
+      setFormStatus(validationError, "error");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    setFormStatus("Sending message...", "");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || "Unable to send message right now.");
+      }
+
+      setFormStatus(data.message || "Message sent successfully!", "success");
+      form.reset();
+    } catch (error) {
+      const text = error instanceof Error ? error.message : "Network error while sending message.";
+      setFormStatus(text, "error");
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupThemeToggle();
   setupMobileNav();
   setupProjectFilters();
+  setupContactForm();
   loadPortfolioData();
 });

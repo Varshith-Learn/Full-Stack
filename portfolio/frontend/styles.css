@@ -394,6 +394,16 @@ h2 {
   font: inherit;
 }
 
+.form-field input:user-invalid,
+.form-field textarea:user-invalid {
+  border-color: var(--error);
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .form-status {
   margin: 0;
   min-height: 1.25rem;
