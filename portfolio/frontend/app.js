@@ -121,16 +121,83 @@ async function fetchJsonWithFallback(url, fallback) {
   }
 }
 
+let allProjects = [...FALLBACK_PROJECTS];
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  const toggle = document.getElementById("theme-toggle");
+  const isDark = theme === "dark";
+  root.setAttribute("data-theme", isDark ? "dark" : "light");
+  if (toggle) {
+    toggle.setAttribute("aria-pressed", String(isDark));
+    toggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+  }
+}
+
+function setupThemeToggle() {
+  const saved = localStorage.getItem("portfolio-theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+
+  const toggle = document.getElementById("theme-toggle");
+  if (!toggle) return;
+  toggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    localStorage.setItem("portfolio-theme", next);
+    applyTheme(next);
+  });
+}
+
+function setupMobileNav() {
+  const navToggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("primary-nav");
+  if (!navToggle || !nav) return;
+
+  navToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+function setupProjectFilters() {
+  const buttons = document.querySelectorAll(".filter-btn");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      buttons.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+
+      const category = btn.dataset.category || "all";
+      const localFiltered =
+        category === "all" ? allProjects : allProjects.filter((p) => p.category === category);
+      const url = category === "all" ? "/api/projects" : `/api/projects?category=${encodeURIComponent(category)}`;
+      const payload = await fetchJsonWithFallback(url, { projects: localFiltered });
+      renderProjects(payload.projects || localFiltered);
+    });
+  });
+}
+
 async function loadPortfolioData() {
   const [skillsPayload, projectsPayload] = await Promise.all([
     fetchJsonWithFallback("/api/skills", { skills: FALLBACK_SKILLS }),
     fetchJsonWithFallback("/api/projects", { projects: FALLBACK_PROJECTS }),
   ]);
 
+  allProjects = projectsPayload.projects || FALLBACK_PROJECTS;
   renderSkills(skillsPayload.skills || FALLBACK_SKILLS);
-  renderProjects(projectsPayload.projects || FALLBACK_PROJECTS);
+  renderProjects(allProjects);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupThemeToggle();
+  setupMobileNav();
+  setupProjectFilters();
   loadPortfolioData();
 });

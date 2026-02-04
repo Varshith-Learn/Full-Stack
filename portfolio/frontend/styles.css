@@ -271,6 +271,37 @@ h2 {
 }
 
 /* Skills & Projects */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
 .skills-grid,
 .projects-grid {
   display: grid;
@@ -286,6 +317,24 @@ h2 {
   border-radius: var(--radius);
   padding: 1.25rem;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-links {
+  margin-top: auto;
+  padding-top: 1rem;
+  margin-bottom: 0;
+}
+
+.project-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
 }
 
 .tag-list {
